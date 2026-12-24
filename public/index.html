@@ -72,7 +72,10 @@ a{color:inherit}
 .name{position:absolute;z-index:1;top:7%;right:6%;text-align:right;text-shadow:0 2px 14px #1d1626cc}
 h1{margin:0;font-size:clamp(44px,6.2vw,92px);line-height:1;font-weight:400;letter-spacing:-.01em}
 .name p{margin:.6em 0 0;font-style:italic;font-size:clamp(18px,1.7vw,24px)}
-main{max-width:1080px;margin:auto;padding:0 24px}
+#sound{position:absolute;z-index:1;right:24px;bottom:24px;width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid #f7ecd266;border-radius:50%;background:#1d1626aa;color:var(--cream);cursor:pointer}
+#sound:hover{border-color:var(--ember);color:var(--ember)}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+main{position:relative;box-shadow:0 0 0 100vmax var(--night);clip-path:inset(-2px -100vmax 0);max-width:1080px;margin:-1px auto 0;padding:0 24px;background:var(--night)}
 .tale{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;padding:40px 0 96px}
 .tale p{margin:0 0 1em;font-size:22px;line-height:1.55;max-width:32em}
 .tale p:last-child{margin-bottom:0}
@@ -99,6 +102,8 @@ footer img{width:52px;border-radius:50%}
 <header class="scene">
 <video id="evening" poster="evening.jpg" muted loop playsinline preload="none" aria-label="Four friends weave wreaths by a small fire at the edge of a lake, at sunset"><source src="evening-small.mp4" media="(max-width: 900px)"><source src="evening.mp4"></video>
 <div class="name"><h1>One Second <br>of Rain</h1><p>A dark Slavic fairy tale game</p></div>
+<button id="sound" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+<audio id="music" src="evening.mp3" loop preload="none"></audio>
 </header>
 <main>
 <section class="tale">
@@ -127,6 +132,12 @@ footer img{width:52px;border-radius:50%}
 <script>
 // The evening moves, except for those who asked their system for less motion.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('evening').play().catch(() => {});
+
+// Browsers allow sound only after a click, so the music waits for one.
+const music = document.getElementById('music'), sound = document.getElementById('sound');
+music.volume = .7;
+sound.onclick = () => music.paused ? music.play().catch(() => {}) : music.pause();
+music.onplay = music.onpause = () => sound.setAttribute('aria-pressed', !music.paused);
 </script>
 </body>
 </html>
