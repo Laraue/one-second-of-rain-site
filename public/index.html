@@ -30,9 +30,6 @@ h2{margin:0 0 .4em;font-size:28px;line-height:1.2;font-weight:400}
 .tell ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;padding:0}
 .tell a{display:inline-block;padding:10px 0;font-size:20px;text-underline-offset:5px;text-decoration-color:var(--ember);text-decoration-thickness:2px}
 .tell a:hover{color:var(--ember)}
-.look{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;padding-bottom:96px}
-.look img,.look video{display:block;width:100%;border-radius:6px;background:var(--dusk)}
-figure{margin:0}figcaption{margin-top:12px;font-style:italic;color:var(--soft);font-size:17px}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:96px}
 .gallery img{display:block;width:100%;height:auto;border-radius:6px;background:var(--dusk)}
 footer{display:flex;gap:18px 32px;flex-wrap:wrap;align-items:center;padding:28px 0 56px;border-top:1px solid #45364f}
@@ -40,7 +37,7 @@ footer img{width:52px;border-radius:50%}
 @media(max-width:760px){
 .scene{height:78svh;min-height:480px;background-position:36% 60%}.scene video{object-position:36% 60%}
 .name{left:24px;right:24px;text-align:left;top:5%}
-.tale,.look{grid-template-columns:1fr;gap:40px;padding-bottom:64px}
+.tale{grid-template-columns:1fr;gap:40px;padding-bottom:64px}
 .gallery{grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:64px}
 .tale p{font-size:20px}.tell{padding:22px}.tell p{font-size:17px}
 }
@@ -63,10 +60,6 @@ footer img{width:52px;border-radius:50%}
 <p>New scenes and short films appear here first:</p>
 <ul><li><a href="https://www.youtube.com/@onesecondofrain">YouTube</a></li><li><a href="https://www.instagram.com/onesecondofrain/">Instagram</a></li><li><a href="https://www.tiktok.com/@onesecondofrain">TikTok</a></li></ul>
 </div>
-</section>
-<section class="look">
-<figure><img src="village.jpg" alt="Vanda on the path between two wooden houses, Zlata waiting at her door, a cow and calf in the yard" loading="lazy"><figcaption>The way to the shore begins at Vanda’s door.</figcaption></figure>
-<figure><video src="wreath.mp4" poster="wreath.jpg" controls playsinline preload="none" aria-label="A short film from the game about a wreath on the water"></video><figcaption>If your wreath sinks</figcaption></figure>
 </section>
 <section class="gallery" aria-label="Pictures from the game">
 <img src="gallery/washing.jpg" alt="Vanda walks past her house; washing dries on a rope in the yard" width="960" height="540" loading="lazy">
