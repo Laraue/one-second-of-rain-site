@@ -17,7 +17,6 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ember);outline-offset:3px}
 .scene{position:relative;overflow:hidden;height:min(100svh,56.25vw);min-height:560px;background:url(evening.jpg) 50% 60%/cover}
 .scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-#still{position:absolute;z-index:1;right:24px;bottom:20px;width:44px;padding:0;font:14px/1 sans-serif;background:#1d1626b3;color:var(--cream);border-color:#7d6a80;min-height:44px}
 .scene::after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(#1d162655,#1d162600 35%,#1d162600 60%,var(--night))}
 .name{position:absolute;z-index:1;top:7%;right:6%;text-align:right;text-shadow:0 2px 14px #1d1626cc}
 h1{margin:0;font-size:clamp(44px,6.2vw,92px);line-height:1;font-weight:400;letter-spacing:-.01em}
@@ -31,16 +30,18 @@ h2{margin:0 0 .4em;font-size:28px;line-height:1.2;font-weight:400}
 .tell ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;padding:0}
 .tell a{display:inline-block;padding:10px 0;font-size:20px;text-underline-offset:5px;text-decoration-color:var(--ember);text-decoration-thickness:2px}
 .tell a:hover{color:var(--ember)}
-button{border-radius:4px;border:1px solid #7d6a80;cursor:pointer}
 .look{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;padding-bottom:96px}
 .look img,.look video{display:block;width:100%;border-radius:6px;background:var(--dusk)}
 figure{margin:0}figcaption{margin-top:12px;font-style:italic;color:var(--soft);font-size:17px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:96px}
+.gallery img{display:block;width:100%;height:auto;border-radius:6px;background:var(--dusk)}
 footer{display:flex;gap:18px 32px;flex-wrap:wrap;align-items:center;padding:28px 0 56px;border-top:1px solid #45364f}
 footer img{width:52px;border-radius:50%}
 @media(max-width:760px){
 .scene{height:78svh;min-height:480px;background-position:36% 60%}.scene video{object-position:36% 60%}
 .name{left:24px;right:24px;text-align:left;top:5%}
 .tale,.look{grid-template-columns:1fr;gap:40px;padding-bottom:64px}
+.gallery{grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:64px}
 .tale p{font-size:20px}.tell{padding:22px}.tell p{font-size:17px}
 }
 </style>
@@ -49,7 +50,6 @@ footer img{width:52px;border-radius:50%}
 <header class="scene">
 <video id="evening" poster="evening.jpg" muted loop playsinline preload="none" aria-label="Four friends weave wreaths by a small fire at the edge of a lake, at sunset"><source src="evening-small.mp4" media="(max-width: 900px)"><source src="evening.mp4"></video>
 <div class="name"><h1>One Second<br>of Rain</h1><p>A dark Slavic fairy tale game</p></div>
-<button id="still" type="button" hidden aria-label="Pause the picture">❚❚</button>
 </header>
 <main>
 <section class="tale">
@@ -68,15 +68,19 @@ footer img{width:52px;border-radius:50%}
 <figure><img src="village.jpg" alt="Vanda on the path between two wooden houses, Zlata waiting at her door, a cow and calf in the yard" loading="lazy"><figcaption>The way to the shore begins at Vanda’s door.</figcaption></figure>
 <figure><video src="wreath.mp4" poster="wreath.jpg" controls playsinline preload="none" aria-label="A short film from the game about a wreath on the water"></video><figcaption>If your wreath sinks</figcaption></figure>
 </section>
+<section class="gallery" aria-label="Pictures from the game">
+<img src="gallery/washing.jpg" alt="Vanda walks past her house; washing dries on a rope in the yard" width="960" height="540" loading="lazy">
+<img src="gallery/zlata.jpg" alt="Vanda and Zlata meet at Zlata’s house" width="960" height="540" loading="lazy">
+<img src="gallery/wood.jpg" alt="The two friends walk into a dark birch wood" width="960" height="540" loading="lazy">
+<img src="gallery/violets.jpg" alt="Vanda finds two white night violets by the path" width="960" height="540" loading="lazy">
+<img src="gallery/path.jpg" alt="The friends come out of the wood towards the evening sun" width="960" height="540" loading="lazy">
+<img src="gallery/candles.jpg" alt="Four friends by the fire while the first wreaths with candles float on the lake" width="960" height="540" loading="lazy">
+</section>
 <footer><img src="bird.png" alt="" width="52" height="52">One Second of Rain</footer>
 </main>
 <script>
 // The evening moves, except for those who asked their system for less motion.
-const evening = document.getElementById('evening'), still = document.getElementById('still');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) evening.play().catch(() => {});
-evening.addEventListener('play', () => { still.hidden = false; still.textContent = '❚❚'; still.setAttribute('aria-label', 'Pause the picture'); });
-evening.addEventListener('pause', () => { still.textContent = '▶\uFE0E'; still.setAttribute('aria-label', 'Let the picture move'); });
-still.addEventListener('click', () => evening.paused ? evening.play() : evening.pause());
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('evening').play().catch(() => {});
 </script>
 </body>
 </html>
