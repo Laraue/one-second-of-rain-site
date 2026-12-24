@@ -1,0 +1,38 @@
+name: Deploy the page
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: one-second-of-rain-production
+    concurrency: deploy
+    steps:
+      - uses: actions/checkout@v5
+      - run: tar -czf site.tar.gz -C public .
+      - name: Upload
+        uses: marcodallasanta/ssh-scp-deploy@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          user: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          local: site.tar.gz
+          remote: '/home/laraue/one-second-of-rain'
+          post_upload: |-
+            cd /home/laraue/one-second-of-rain && find . -mindepth 1 ! -name site.tar.gz -delete &&
+            tar -xzf site.tar.gz && rm site.tar.gz
+      - name: Build container
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          script: |
+            set -e
+            cd /home/laraue && docker compose build one-second-of-rain
+            docker compose up -d --force-recreate one-second-of-rain
+            docker image prune -f || true
