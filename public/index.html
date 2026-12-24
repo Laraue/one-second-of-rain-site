@@ -131,7 +131,16 @@ footer img{width:52px;border-radius:50%}
 </main>
 <script>
 // The evening moves, except for those who asked their system for less motion.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('evening').play().catch(() => {});
+// An iPhone in Low Power Mode refuses to start a film by itself, so the first tap anywhere starts it.
+const evening = document.getElementById('evening');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const start = () => evening.play().catch(() => {});
+  start();
+  addEventListener('pageshow', start);
+  addEventListener('touchend', start);
+  addEventListener('click', start);
+  evening.addEventListener('playing', () => ['touchend', 'click'].forEach(e => removeEventListener(e, start)), {once: true});
+}
 
 // Browsers allow sound only after a click, so the music waits for one.
 const music = document.getElementById('music'), sound = document.getElementById('sound');
