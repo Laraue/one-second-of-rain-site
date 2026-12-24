@@ -20,9 +20,9 @@ jobs:
           user: ${{ secrets.SSH_USER }}
           password: ${{ secrets.SSH_PASSWORD }}
           local: site.tar.gz
-          remote: '/home/laraue/one-second-of-rain'
+          remote: '/home/laraue/one-second-of-rain-site'
           post_upload: |-
-            cd /home/laraue/one-second-of-rain && find . -mindepth 1 ! -name site.tar.gz -delete &&
+            cd /home/laraue/one-second-of-rain-site && find . -mindepth 1 ! -name site.tar.gz -delete &&
             tar -xzf site.tar.gz && rm site.tar.gz
       - name: Build container
         uses: appleboy/ssh-action@v1
@@ -33,6 +33,6 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
             set -e
-            cd /home/laraue && docker compose build one-second-of-rain
-            docker compose up -d --force-recreate one-second-of-rain
+            cd /home/laraue && docker compose build one-second-of-rain-site
+            docker compose up -d --force-recreate one-second-of-rain-site
             docker image prune -f || true
