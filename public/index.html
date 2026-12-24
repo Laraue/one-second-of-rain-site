@@ -89,7 +89,13 @@ h2{margin:0 0 .4em;font-size:28px;line-height:1.2;font-weight:400}
 .gallery img{display:block;width:100%;height:auto;border-radius:6px;background:var(--dusk)}
 footer{display:flex;gap:18px 32px;flex-wrap:wrap;align-items:center;padding:28px 0 56px;border-top:1px solid #45364f}
 footer img{width:52px;border-radius:50%}
+#cookies{position:fixed;z-index:2;left:20px;bottom:20px;max-width:420px;padding:18px 20px;border:1px solid #45364f;border-radius:6px;background:var(--dusk);font-size:16px;line-height:1.45}
+#cookies[hidden]{display:none}
+#cookies p{margin:0 0 12px}
+#cookies button{margin-right:8px;padding:8px 18px;border:1px solid #f7ecd266;border-radius:6px;background:none;color:var(--cream);font:inherit;cursor:pointer}
+#cookies button:hover{border-color:var(--ember);color:var(--ember)}
 @media(max-width:760px){
+#cookies{left:12px;right:12px;bottom:12px;max-width:none}
 .scene{height:78svh;min-height:480px;background-position:36% 60%}.scene video{object-position:36% 60%}
 .name{left:24px;right:24px;text-align:left;top:5%}
 .tale{grid-template-columns:1fr;gap:40px;padding-bottom:64px}
@@ -129,6 +135,10 @@ footer img{width:52px;border-radius:50%}
 </section>
 <footer><img src="bird.png" alt="" width="52" height="52">One Second of Rain</footer>
 </main>
+<div id="cookies" role="dialog" aria-labelledby="cookies-text" hidden>
+<p id="cookies-text">May this page use cookies to count its visitors?</p>
+<button type="button" data-choice="granted">Accept</button><button type="button" data-choice="denied">Decline</button>
+</div>
 <script>
 // The evening moves, except for those who asked their system for less motion.
 // An iPhone in Low Power Mode refuses to start a film by itself, so the first tap anywhere starts it.
@@ -147,6 +157,46 @@ const music = document.getElementById('music'), sound = document.getElementById(
 music.volume = .7;
 sound.onclick = () => music.paused ? music.play().catch(() => {}) : music.pause();
 music.onplay = music.onpause = () => sound.setAttribute('aria-pressed', !music.paused);
+</script>
+<script>
+// Google Analytics, by the same rules as laraue.com: never in Russia, only after a yes in the EU, EEA, UK
+// and Switzerland or where the country is unknown, and without asking elsewhere. Only the live page counts.
+if (location.hostname === 'onesecondofrain.com') (async () => {
+  const ID = 'G-L27JG4385D', KEY = 'cookie-consent';
+  const ASK = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
+  const country = await fetch('/cdn-cgi/trace', {cache: 'no-store'})
+    .then(r => r.ok ? r.text() : '').then(t => /^loc=([A-Z]{2})$/m.exec(t)?.[1]).catch(() => {});
+  if (country === 'RU') return;
+
+  const count = () => {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', {analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', ID);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.append(tag);
+  };
+  // The tag is heavy, so it waits until the page has loaded and the evening is moving.
+  const later = () => document.readyState === 'complete' ? setTimeout(count, 3000) : addEventListener('load', () => setTimeout(count, 3000), {once: true});
+
+  if (country && !ASK.includes(country)) return later();
+  let choice;
+  try { choice = localStorage.getItem(KEY); } catch {}
+  if (choice === 'granted') return later();
+  if (choice === 'denied') return;
+  const cookies = document.getElementById('cookies');
+  cookies.hidden = false;
+  cookies.onclick = e => {
+    choice = e.target.dataset.choice;
+    if (!choice) return;
+    try { localStorage.setItem(KEY, choice); } catch {}
+    cookies.hidden = true;
+    if (choice === 'granted') count();
+  };
+})();
 </script>
 </body>
 </html>
